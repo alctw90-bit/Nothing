@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ঈদ মোবারক 🌙✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Amiri:wght@700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #050515;
+            overflow: hidden;
+            font-family: 'Hind Siliguri', sans-serif;
+            perspective: 1000px;
+        }
+
+        /* Fireworks Canvas */
+        canvas#fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Starry Background */
+        .stars-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 50% 50%, #ffffff 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        /* 3D Glass Card */
+        .card-container {
+            width: 380px;
+            height: 520px;
+            z-index: 10;
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            transform-style: preserve-3d;
+        }
+
+        .moon-icon {
+            font-size: 100px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 20px #ffd700);
+            transform: translateZ(60px);
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateZ(60px) translateY(0); }
+            50% { transform: translateZ(60px) translateY(-20px); }
+        }
+
+        .main-title {
+            font-family: 'Amiri', serif;
+            font-size: 3.8rem;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            transform: translateZ(50px);
+            margin-bottom: 15px;
+        }
+
+        .wishes {
+            color: #ffffff;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            transform: translateZ(40px);
+        }
+
+        .highlight {
+            color: #ff0055;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+            text-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+        }
+
+        .footer-tag {
+            margin-top: 30px;
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.7);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            width: 100%;
+            transform: translateZ(30px);
+        }
+
+        /* Bottom Credit Text */
+        .created-by {
+            position: absolute;
+            bottom: 20px;
+            z-index: 20;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .created-by a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+            opacity: 0.7;
+            transition: 0.3s;
+        }
+
+        .created-by a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 400px) {
+            .card-container { width: 320px; height: 480px; }
+            .main-title { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-bg"></div>
+    <canvas id="fireworks"></canvas>
+
+    <div class="card-container" id="cardContainer">
+        <div class="card">
+            <div class="moon-icon">🌙</div>
+            <h1 class="main-title">ঈদ মোবারক</h1>
+            <p class="wishes">
+                পবিত্র ঈদের এই আনন্দময় দিনে আপনার জীবন রহমত ও খুশিতে ভরে উঠুক।
+                <span class="highlight">https://t.me/deathsoul212</span>
+            </p>
+            <p class="footer-tag">আপনার ও আপনার পরিবারের জন্য অনেক দোয়া রইলো🤲।</p>
+        </div>
+    </div>
+
+    <div class="created-by">
+        Created By : <a href="https://t.me/deathsoul212" target="_blank">https://t.me/deathsoul212</a>
+    </div>
+
+    <script>
+        const container = document.getElementById('cardContainer');
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+
+        // 1. Smooth 3D Move
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 25;
+            const y = (window.innerHeight / 2 - e.pageY) / 25;
+            container.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+        });
+
+        // 2. Fireworks Animation
+        let particles = [];
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 8,
+                    y: (Math.random() - 0.5) * 8
+                };
+                this.alpha = 1;
+                this.friction = 0.96;
+            }
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.012;
+            }
+        }
+
+        function createBurst() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * (canvas.height * 0.7);
+            const color = `hsl(${Math.random() * 360}, 80%, 60%)`;
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(5, 5, 21, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.globalCompositeOperation = 'lighter';
+            particles.forEach((p, i) => {
+                if (p.alpha > 0) {
+                    p.update();
+                    p.draw();
+                } else {
+                    particles.splice(i, 1);
+                }
+            });
+            ctx.globalCompositeOperation = 'source-over';
+            requestAnimationFrame(animate);
+        }
+
+        setInterval(createBurst, 600);
+        animate();
+    </script>
+</body>
+</html>
